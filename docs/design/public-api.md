@@ -45,6 +45,15 @@ func (s *StatusService) GetHistory(ctx context.Context, minViewedAt int64) ([]Hi
 func (s *DiscoveryService) DiscoverServers(ctx context.Context, token string) ([]ServerDevice, error)
 ```
 
+### AuthService (Plex OAuth PIN Flow)
+```go
+func (s *AuthService) CreatePIN(ctx context.Context) (*PIN, error)
+func (s *AuthService) CheckPIN(ctx context.Context, pinID int64) (*PIN, error)
+func (p *PIN) IsClaimed() bool
+func (p *PIN) IsExpired() bool
+func (p *PIN) AuthURL() string
+```
+
 ### Webhook Parser
 ```go
 func ParseWebhook(r *http.Request) (*WebhookPayload, error)
