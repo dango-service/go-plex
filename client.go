@@ -26,6 +26,7 @@ type Client struct {
 	baseURL      string
 	discoveryURL string
 	pinsURL      string
+	watchlistURL string
 	token        string
 	clientID     string
 	product      string
@@ -36,6 +37,7 @@ type Client struct {
 	Status    *StatusService
 	Discovery *DiscoveryService
 	Auth      *AuthService
+	Watchlist *WatchlistService
 }
 
 // NewClient creates a new Plex Media Server client.
@@ -47,6 +49,7 @@ func NewClient(baseURL, token string, opts ...ClientOption) *Client {
 		baseURL:      strings.TrimRight(baseURL, "/"),
 		discoveryURL: DefaultDiscoveryURL,
 		pinsURL:      DefaultPinsURL,
+		watchlistURL: DefaultWatchlistURL,
 		token:        strings.TrimSpace(token),
 		clientID:     DefaultClientIdentifier,
 		product:      DefaultProduct,
@@ -64,6 +67,7 @@ func NewClient(baseURL, token string, opts ...ClientOption) *Client {
 	c.Status = &StatusService{client: c}
 	c.Discovery = &DiscoveryService{client: c}
 	c.Auth = &AuthService{client: c}
+	c.Watchlist = &WatchlistService{client: c}
 
 	return c
 }

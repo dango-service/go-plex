@@ -139,3 +139,16 @@ fmt.Printf("Active Plex Server URI: %s\n", activeURL)
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+
+### Read the account watchlist
+
+```go
+client := plex.NewClient(serverURL, accountToken)
+page, err := client.Watchlist.Get(ctx, 0, 100)
+```
+
+This reads the account cloud service rather than the PMS library origin. Verify
+that `accountToken` belongs to the intended account before importing its list.
+`WithWatchlistURL` permits a local test endpoint. No write or automatic retry is
+performed; all native IDs remain available on `WatchlistPage.Items`.

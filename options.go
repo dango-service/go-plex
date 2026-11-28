@@ -75,3 +75,13 @@ func WithPinsURL(rawURL string) ClientOption {
 		}
 	}
 }
+
+// WithWatchlistURL overrides the account cloud endpoint, independently of PMS.
+// It is primarily useful for deterministic local API fixtures.
+func WithWatchlistURL(rawURL string) ClientOption {
+	return func(c *Client) {
+		if value := strings.TrimSpace(rawURL); value != "" {
+			c.watchlistURL = value
+		}
+	}
+}

@@ -13,6 +13,7 @@ Scope of supported features and boundaries for `go-plex`.
 - Playback history inspection (`/status/sessions/history/all`).
 - Memory-safe multipart streaming webhook parsing.
 - Server connection discovery via `plex.tv`.
+- Reading the authenticated account owner's universal cloud watchlist.
 
 ---
 
