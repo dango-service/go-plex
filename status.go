@@ -23,8 +23,15 @@ type SessionPlayer struct {
 // SessionItem represents an active streaming session on Plex Media Server.
 type SessionItem struct {
 	MetadataItem
-	User   *SessionUser   `json:"User,omitempty"`
-	Player *SessionPlayer `json:"Player,omitempty"`
+	SessionKey FlexibleID      `json:"sessionKey,omitempty"`
+	Session    *SessionDetails `json:"Session,omitempty"`
+	User       *SessionUser    `json:"User,omitempty"`
+	Player     *SessionPlayer  `json:"Player,omitempty"`
+}
+
+// SessionDetails identifies one playback session independently of its position.
+type SessionDetails struct {
+	ID string `json:"id"`
 }
 
 // HistoryItem represents an entry from the server watch history.
@@ -37,6 +44,7 @@ type HistoryItem struct {
 	ViewedAt     int64      `json:"viewedAt"`
 	AccountID    int        `json:"accountID,omitempty"`
 	AccountTitle string     `json:"accountTitle,omitempty"`
+	UserName     string     `json:"userName,omitempty"`
 }
 
 // GetSessions retrieves all active streaming playback sessions.
