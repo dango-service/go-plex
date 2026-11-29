@@ -59,7 +59,7 @@ func (c *Client) doRequest(ctx context.Context, method, path string, body io.Rea
 
 	if v != nil {
 		limitedReader := io.LimitReader(resp.Body, c.maxBodyBytes)
-		if err := json.NewDecoder(limitedReader).Decode(v); err != nil && err != io.EOF {
+		if err := json.NewDecoder(limitedReader).Decode(v); err != nil {
 			return response, fmt.Errorf("plex: decode response: %w", err)
 		}
 	}

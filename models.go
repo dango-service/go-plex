@@ -2,6 +2,7 @@ package plex
 
 import (
 	"encoding/json"
+	"fmt"
 	"strconv"
 	"strings"
 )
@@ -184,6 +185,28 @@ type MediaContainer[T any] struct {
 		Metadata  []T `json:"Metadata,omitempty"`
 		Directory []T `json:"Directory,omitempty"`
 	} `json:"MediaContainer"`
+}
+
+// UnmarshalJSON requires the server envelope; a missing container is not an
+// empty library. Empty valid containers may omit their item arrays.
+func (mc *MediaContainer[T]) UnmarshalJSON(data []byte) error {
+	var wire struct {
+		MediaContainer *struct {
+			Size      int `json:"size"`
+			Metadata  []T `json:"Metadata"`
+			Directory []T `json:"Directory"`
+		} `json:"MediaContainer"`
+	}
+	if err := json.Unmarshal(data, &wire); err != nil {
+		return fmt.Errorf("plex: decode media container: %w", err)
+	}
+	if wire.MediaContainer == nil {
+		return fmt.Errorf("plex: missing MediaContainer in response")
+	}
+	mc.MediaContainer.Size = wire.MediaContainer.Size
+	mc.MediaContainer.Metadata = wire.MediaContainer.Metadata
+	mc.MediaContainer.Directory = wire.MediaContainer.Directory
+	return nil
 }
 
 // Items returns either Metadata or Directory slices from the container.
