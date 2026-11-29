@@ -11,7 +11,10 @@ type Client struct {
     Library   *LibraryService
     Status    *StatusService
     Discovery *DiscoveryService
+    Auth      *AuthService
 }
+
+func (c *Client) SetToken(token string)
 
 func NewClient(baseURL, token string, opts ...ClientOption) *Client
 
@@ -20,6 +23,7 @@ type ClientOption func(*Client)
 func WithHTTPClient(httpClient *http.Client) ClientOption
 func WithClientIdentifier(clientID string) ClientOption
 func WithMaxBodyBytes(maxBytes int64) ClientOption
+func WithPinsURL(rawURL string) ClientOption
 ```
 
 ---
